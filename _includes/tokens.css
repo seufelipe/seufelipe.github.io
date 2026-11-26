@@ -1,0 +1,41 @@
+{%- comment -%} Generated from _data/tokens.json. Edit the JSON, not this file. {%- endcomment -%}
+{%- assign t = site.data.tokens -%}
+:root {
+  color-scheme: light dark;
+{%- for group in t -%}
+{%- assign gk = group[0] -%}{%- assign g0 = gk | slice: 0 -%}
+{%- if g0 == "$" or gk == "semantic" or gk == "project" -%}{%- continue -%}{%- endif -%}
+{%- for sub in group[1] -%}
+{%- assign sk = sub[0] -%}{%- assign s0 = sk | slice: 0 -%}
+{%- if s0 == "$" -%}{%- continue -%}{%- endif -%}
+{%- if sub[1]["$value"] != nil %}
+  --{{ gk }}-{{ sk }}: {% assign tn = sub[1] -%}{% include token-value.html node=tn %};
+{%- else -%}
+{%- for leaf in sub[1] -%}
+{%- assign lk = leaf[0] -%}{%- assign l0 = lk | slice: 0 -%}
+{%- if l0 == "$" -%}{%- continue -%}{%- endif %}
+  --{{ gk }}-{{ sk }}-{{ lk }}: {% assign tn = leaf[1] -%}{% include token-value.html node=tn %};
+{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- for tok in t.semantic.color -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+  --color-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn %};
+{%- endfor -%}
+{%- for tok in t.project -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+  --project-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn %};
+{%- endfor %}
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+{%- for tok in t.semantic.color -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+    --color-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn mode="dark" %};
+{%- endfor -%}
+{%- for tok in t.project -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+    --project-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn mode="dark" %};
+{%- endfor %}
+  }
+}
+{%- for tok in t.project -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+[data-accent="{{ tok[0] }}"] { --color-accent: var(--project-{{ tok[0] }}); }
+{%- endfor %}

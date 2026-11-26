@@ -1,15 +1,16 @@
-{%- capture columns -%}
-	{%- if include.columns -%}
-		{{ include.columns }}
-	{%- else -%}
-		2
-	{%- endif -%}
-{%- endcapture -%}
-
-{% assign images = include.images | split: "," %}
-
-<div class="gallery {% if include.full_width == true %}full-width{% endif %}" data-columns="{{ columns }}">
-	{%- for image in images -%}
-		<img src="{{ image }}">
-	{%- endfor -%}
-</div>
+{%- comment -%}
+  Params: images (comma-separated paths), alts (pipe-separated, same order), columns (1-3), caption (optional).
+{%- endcomment -%}
+{%- assign columns = include.columns | default: 2 -%}
+{%- assign images = include.images | split: "," -%}
+{%- assign alts = include.alts | split: "|" -%}
+<figure class="gallery" data-columns="{{ columns }}">
+  {%- for image in images -%}
+  {%- assign i = forloop.index0 -%}
+  {%- assign alt = alts[i] | strip -%}
+  {% include image.html src=image alt=alt %}
+  {%- endfor -%}
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>

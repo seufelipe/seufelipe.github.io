@@ -1,0 +1,76 @@
+# Work, newest first, grouped into eras on the home page (`era`, see index.html front matter).
+# `when` is shown on case-study pages only. `project` links to a case study in _projects (by slug).
+# Facts must match the CV.
+
+- when: 2022–2026
+  era: products
+  role: Product Designer
+  org: ZF
+  place: Dublin
+  project: vandy
+  text: >-
+    Built the design system behind Vandy, a fleet management product for small
+    businesses, with two front-end engineers. I pushed for dark mode from day one,
+    so the interface would be ready to carry other brands later. It did. Towards the
+    end I was prototyping in Claude Code and turning those prototypes into Figma
+    screens.
+
+- when: 2021–2022
+  era: products
+  role: Designer
+  org: Clubforce
+  place: Galway, mostly remote
+  project: clubforce
+  text: >-
+    Took the design system from audit to delivery, on top of Material UI, with two
+    contractors and a few squads of engineers. Co-designed the first version of the
+    mobile app. Went to Galway about once a month.
+
+- when: 2018–2020
+  era: products
+  role: Product Designer
+  org: Medit
+  place: Dublin
+  project: medit
+  text: >-
+    The only designer at a small healthtech startup. I picked up where an agency left
+    off and looked after the iOS, Android and web apps, from research to QA, until the
+    company wound down. Also did a rebrand along the way.
+
+- when: 2014–2018
+  era: websites
+  role: Web Designer
+  org: The Website Shop
+  place: Dublin
+  text: >-
+    One of four people looking after more than 200 client websites on WordPress,
+    Squarespace and Shopify. I wrote scripts and small plugins so we didn't have to
+    do the boring things twice.
+
+- when: "2014"
+  era: websites
+  role: Designer
+  org: Hacklab
+  place: São Paulo, from Ireland
+  text: >-
+    Worked on Mapas Culturais, an open-source platform for finding cultural events
+    nearby, in a remote team of four. My first fully remote job.
+
+- when: 2009–2021
+  era: websites
+  role: Co-founder
+  org: Clearfix
+  place: Curitiba
+  text: >-
+    A small design and development studio I co-ran on the side for twelve years, for
+    agencies, artists and cultural organisations. The biggest one was a major film
+    festival.
+
+- when: 2007–2009
+  era: websites
+  role: Web Designer
+  org: Ethymos
+  place: Curitiba
+  text: >-
+    Websites for a major Brazilian political party, in a team of designers,
+    developers, photographers and journalists.

@@ -1,34 +1,21 @@
 ---
 layout: default
 ---
-
-{% if page.accent_color %}{% capture accent_color %}{{ page.accent_color }}{% endcapture %}{% endif %}
-
-<div class="page-project" style="--accent: {{ accent_color }}">
-
-	<header class="post__header header--single">
-
-		<div class="wrap">
-			<h1 class="post__title">{{ page.title }}</h1>
-			<h2 class="post__subtitle subtitle--light">{{ page.subtitle }}</h2>
-		</div>
-
-		<img src="{{ '/images/projects/' | relative_url}}{{ page.featured_image }}" class="post__featured-image">
-
-	</header>
-
-
-	<section class="post-full">
-
-		<div class="wrap">
-
-			<article class="post__content {% if page.highlight_first %}highlight-first{% endif %}">
-				{{ page.content }}
-			</article>
-
-		</div>
-
-	</section>
-
-	<!-- {% include section__about.html divider=false %} -->
-</div>
+{%- assign slug = page.slug -%}
+{%- assign job = site.data.timeline | where: "project", slug | first -%}
+<article>
+  {%- assign featured = page.featured_image | prepend: "/images/projects/" -%}
+  <header class="case-header">
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.subtitle }}</p>
+    {%- if job %}
+    <p class="muted">{{ job.role }}, {{ job.org }}, {{ job.when }}</p>
+    {%- endif %}
+    <figure>
+      {% include image.html src=featured alt=page.featured_alt eager=true %}
+    </figure>
+  </header>
+  {{ content }}
+</article>
+<hr>
+<p><a href="{{ '/' | relative_url }}#work">Back to everything else</a></p>

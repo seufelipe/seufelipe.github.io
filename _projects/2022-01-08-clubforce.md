@@ -3,6 +3,8 @@ title: Clubforce Modernisation
 subtitle: The future of sports club automation, payments, fundraising and communications.
 date: 2022-01-08 00:00:00
 description: I was lead designer on the new version of Clubforce, focused on improving the experience of thousands of users.
+accent: clubforce
+featured_alt: "Two Clubforce admin screens: a dashboard with membership charts, and a theme settings page for picking a club's colours and logo."
 featured_image: clubforce02.png
 gallery_images:
   - clubforce01.png
@@ -12,7 +14,7 @@ Clubforce is a sports club management platform. They provide memberships, fundra
 
 I joined the company as First Designer, to work on the next generation of the platform: Clubforce Modernisation (or simply "CM"). During my time there, I was involved on Everything Design: from collaborating with managers on user stories and backlog refinement, to building and presenting prototypes to different stakeholders, to developer hand-off.
 
-### Qualitative User Research
+## Qualitative User Research
 
 The most important Clubforce offer is probably Fundraising. It's one of the reasons the company exists: to allow for people living abroad (the "Irish Diaspora") to be able to support financially their local clubs back at home.
 
@@ -26,10 +28,11 @@ Here's how one of those looked like (names were changed to protect their identit
   columns = 1
   full_width = true
   images = "/images/projects/clubforce05.png"
+  alts = "Usability testing board with four colour-coded stages, Experiments, Facts, Insights and Opportunities, each with sticky notes from a session with a club treasurer."
 %}
 
 
-### A design system?
+## A design system?
 
 The first version of the (web) platform had been built by a small group of full-stack engineers, without a dedicated designer. It was in pretty good shape, but two great challenges had to be addressed:
 
@@ -42,6 +45,7 @@ I reached out to the engineers, to try and understand some of the decisions that
   columns = 1
   full_width = true
   images = "/images/projects/clubforce04.png"
+  alts = "Audit of inconsistent buttons from the old interface, above a tidy grid of the new contained, outlined and text buttons in idle, hover and disabled states."
 %}
 
 *Inventory of buttons in admin areas. And then the button component (on Figma)*
@@ -50,7 +54,7 @@ Following the Atomic Design principles, a Figma Library was the first thing we d
 
 The library is a living document. Any time a element needs to be introduced or existing elements need to be modified, we do inventory and consider the general impact. Developers and managers are included in the process, which allows for a more realistic cycle.
 
-### Tokens for better website customisation
+## Tokens for better website customisation
 
 Club Websites are an important part of Clubforce Modernisation. An easy way for clubs to get closer to their supporters: posting news & updates, contact details and information, and a shop front for fundraising and memberships.
 
@@ -62,11 +66,12 @@ We researched the most popular colours for each county in Ireland and used that 
   columns = 1
   full_width = true
   images = "/images/projects/clubforce03.png"
+  alts = "Collage of club websites built on the new system: a news section, an About Us block, and two club lotto pages, one green and one red."
 %}
 
 *Exploring different colour combinations. A club from Co. Galway could select Maroon and Black as Primary and Secondary colours, whereas a club from Co. Mayo could pick Red and Green*
 
-### Progressing the company's UX maturity level
+## Progressing the company's UX maturity level
 
 I worked with the Head of Product on an initiative to progress the company UX Maturity Level, which at the time was at a low, emergent level. Our main focus was on increasing awareness and improving processes.
 

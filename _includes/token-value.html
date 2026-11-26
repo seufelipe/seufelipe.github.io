@@ -1,0 +1,4 @@
+{%- comment -%} Outputs a token's value. References like {color.neutral.0} become var(--color-neutral-0). Pass mode="dark" for the dark value. {%- endcomment -%}
+{%- if include.mode == "dark" -%}{%- assign tv = include.node["$extensions"]["me.seufelipe.dark"] -%}{%- else -%}{%- assign tv = include.node["$value"] | join: ", " -%}{%- endif -%}
+{%- assign tv_first = tv | slice: 0 -%}
+{%- if tv_first == "{" -%}{%- assign tv_ref = tv | remove: "{" | remove: "}" | replace: ".", "-" -%}var(--{{ tv_ref }}){%- else -%}{{ tv }}{%- endif -%}

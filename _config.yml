@@ -1,61 +1,33 @@
-site: Made Jekyll Theme
-
-url:
-baseurl:
+title: Felipe Coelho Kussik
+description: Felipe Coelho Kussik, a designer from Curitiba, Brasil, living in Dublin. Designing for the web since 2007.
+url: https://seufelipe.me
+lang: en
+email: email@seufelipe.me
 
 collections:
-  pages:
-    output: true
-    permalink: /:name
-  posts:
-    output: true
-    permalink: /blog/:slug
   projects:
     output: true
     permalink: /project/:slug
 
 defaults:
-  -
-    scope:
-      path: ""
-    values:
-      layout: "default"
-  -
-    scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "page"
-  -
-    scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-  -
-    scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "project"
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
 
 markdown: kramdown
-highlighter: rouge
-
 kramdown:
   input: GFM
-  syntax_highlighter_opts:
-    span:
-      line_numbers: false
-    block:
-      line_numbers: true
-      start_line: 1
-
-sass:
-  style: compressed
 
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
 
-paginate: 7
-paginate_path: "/blog/page-:num/"
+exclude:
+  - _README.md
+  - _LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
+  - .nova

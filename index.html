@@ -1,50 +1,93 @@
 ---
-layout: default
-overtitle: Hi. My name is Felipe
-title: I am a Generalist Designer
-description: I have more than 10 years of experience in the field of UX and Software Design
+title: Home
+description: Felipe Coelho Kussik, a generalist designer from Curitiba, Brasil, living in Dublin. Designing for the web, end to end, since 2007.
 featured_image: /images/social.jpg
+redirect_from:
+  - /about
+eras:
+  - key: products
+    label: 2018 to now
+  - key: websites
+    label: 2007 to 2018
 ---
 
-<div class="page-home">
+<section class="intro" aria-labelledby="name">
+  <header class="intro-header">
+    <h1 id="name">Felipe Coelho Kussik</h1>
+    <p class="role">Generalist designer, working end to end since 2007.</p>
+    {% include image.html src="/images/profile.jpg" eager=true sizes="12rem" alt="Felipe on a beach, shading his eyes from the sun and smiling, wearing a white T-shirt that says Good Enough." %}
+  </header>
 
-	<section class="hero">
-		<div class="wrap grid">
-			<div class="title">
-				<p class="subtitle">{{ page.overtitle }}</p>
-				<h1>{{ page.title }}</h1>
-			</div>
+  <p>Hi. It's Felipe. I'm a designer from Curitiba, Brasil, and I've lived in Ireland for more than ten years, these days in windy Dublin with my family. [TODO: say as much or as little about the family as you like.]</p>
 
-			<p class="intro subtitle--light">
-				{{ page.description }}
-			</p>
-		</div>
-	</section>
+  <p>I've been designing for the web for almost twenty years: websites for a political party, a small studio I co-founded, more than 200 small business sites, a healthtech app, a platform for sports clubs and, most recently, the design system behind a fleet management product.</p>
 
-	<section class="listing">
-		<div class="wrap">
+  <p>Along the way I changed countries, languages, team sizes and tools more than once. What stayed the same is that I'm at my best working closely with the people building the thing. I've been told I'm a good listener. I'm good at asking why.</p>
+</section>
 
-			{% for project in site.projects reversed %}
+<hr>
 
-			<article class="project__preview">
-				<h2 class="project__title"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+<h2 id="work">Work</h2>
+{%- for era in page.eras %}
+<h3>{{ era.label }}</h3>
+<ul class="entries">
+  {%- assign jobs = site.data.timeline | where: "era", era.key %}
+  {%- for job in jobs %}
+  <li>
+    <strong>{{ job.role }}</strong>, {{ job.org }}<span class="muted">, {{ job.place }}</span>
+    {%- if job.text %}
+    <p>{{ job.text }}</p>
+    {%- endif %}
+    {%- if job.project %}
+    {%- assign case = site.projects | where_exp: "p", "p.slug == job.project" | first %}
+    <p><a href="{{ case.url | relative_url }}">Case study: {{ case.title }}</a></p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
 
-				<div class="project__images owl-carousel">
-					{% for image in project.gallery_images %}
-					<a href="{{ project.url | relative_url }}"><img src="{{ '/images/projects/' | relative_url}}{{ image }}" alt="{{ project.title }}" class="project__image"></a>
-					{% endfor %}
-				</div>
+<hr>
 
-				<div class="project__content grid">
-					<p class="project__subtitle subtitle--light">{{ project.subtitle }}</p>
-					<p class="project__description">
-						{{ project.description }}
-						<a href="{{ project.url | relative_url }}" class="project__link button--text" title="Read more about {{ project.title }}">View case study &rarr;</a>
-					</p>
-				</div>
-			</article>
+<h2 id="other-work">Other work</h2>
+<ul class="entries">
+  <li>
+    A portfolio for <strong>Carol Quintanilha</strong>, a photographer and documentary filmmaker in São Paulo. One font, one size, and a file-based CMS so she could update it by dragging folders over FTP.
+  </li>
+  <li>
+    <a href="https://github.com/seufelipe/flms"><strong>flms</strong></a>, the easiest way to track the movies you watch. Before Letterboxd got me.
+  </li>
+  <li>
+    A site for my friends' indie rock band <a href="https://github.com/seufelipe/bazarpamplona"><strong>Bazar Pamplona</strong></a>, for their second album, <em>Todo Futuro é Fabuloso</em>. Short deadline, tiny budget, lovely artwork.
+  </li>
+  <li>
+    A site for <strong>Kung Fu</strong>, an independent audio production company from the south of Brasil.
+  </li>
+  <li>
+    Spoke at several WordCamps in Brasil, and helped organise the first WordCamp Brasil. Helped with the first official Brazilian Portuguese translation of WordPress.
+  </li>
+  <li>
+    <a href="https://github.com/seufelipe/movimentoseinfeld"><strong>Movimento Seinfeld</strong></a>, friends writing about every episode of <em>Seinfeld</em>. [TODO: what was your part?]
+  </li>
+</ul>
 
-			{% endfor %}
-		</div>
-	</section>
-</div>
+<hr>
+
+<h2 id="outside-work">Outside work</h2>
+<ul>
+  <li>I studied Graphic Design at PUC, in Curitiba.</li>
+  <li>I watch a lot of films and log them on <a href="https://letterboxd.com/seufelipe/">Letterboxd</a>.</li>
+  <li>I write short, lowercase posts in Portuguese on <a href="https://seufelipe.blog">my blog</a>.</li>
+  <li>I watch football. [TODO: which team?]</li>
+  <li>I'm playing [TODO: what are you playing these days?]</li>
+  <li>[TODO: anything else: the baby, cooking, books, Dublin spots…]</li>
+</ul>
+
+<hr>
+
+<h2 id="links">Links</h2>
+<ul>
+  {%- for link in site.data.links %}
+  <li>{{ link.title }}: <a href="{{ link.url }}">{{ link.label | default: link.url | remove: "https://" | remove: "www." | remove: "mailto:" }}</a>{% if link.note %} <span class="muted">({{ link.note }})</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
