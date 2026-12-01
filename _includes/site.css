@@ -92,16 +92,36 @@ code {
   border-radius: 3px;
 }
 
-/* Links: the browser classics. Blue, purple once visited, red while pressed */
+/* Links: the browser classics. Blue, red while pressed. No visited state. */
 a {
   color: var(--color-accent);
   text-decoration-line: underline;
   text-decoration-thickness: var(--link-underline-thickness);
   text-underline-offset: var(--link-underline-offset);
 }
-a:visited { color: var(--color-accent-visited); }
 a:hover { text-decoration-thickness: calc(2 * var(--link-underline-thickness)); }
 a:active { color: var(--color-accent-active); }
+/* External links get a trailing up-right arrow. Decorative, so hidden from screen readers. */
+a[href^="http"]:not([href^="https://seufelipe.me"])::after {
+  content: "\2197\FE0E" / "";
+  display: inline-block;
+  margin-left: 0.15em;
+  text-decoration: none;
+}
+/* Back links get a leading left arrow. */
+a.back::before {
+  content: "\2190\FE0E" / "";
+  display: inline-block;
+  margin-right: 0.25em;
+  text-decoration: none;
+}
+/* Case study links get a leading right arrow, same treatment. */
+a[href^="/project/"]::before {
+  content: "\2192\FE0E" / "";
+  display: inline-block;
+  margin-right: 0.25em;
+  text-decoration: none;
+}
 a:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -132,6 +152,7 @@ figcaption { margin-top: var(--space-2); font-size: var(--font-size-small); colo
 .entries > li + li { margin-top: var(--space-6); }
 .entries p { margin: var(--space-1) 0 0; }
 h2 + h3 { margin-top: 0; }
+.era { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
 
 /* Case studies */
 .case-header .lede { font-size: var(--font-size-large); line-height: var(--font-line-height-tight); }
