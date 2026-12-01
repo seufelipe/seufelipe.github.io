@@ -7,13 +7,35 @@ html {
   text-size-adjust: 100%;
 }
 
+html { background: var(--color-surface); }
+
 body {
   margin: 0;
+  position: relative;
+  isolation: isolate;
+  display: flow-root; /* keeps child margins inside, so the texture reaches the top */
+  min-height: 100vh;
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--font-size-base);
   line-height: var(--font-line-height-body);
   overflow-wrap: break-word;
+}
+
+/* Background texture (see texture tokens). Sits behind the content and blends with the surface colour. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--texture-image);
+  opacity: var(--texture-opacity);
+  mix-blend-mode: var(--texture-blend);
+  filter: invert(var(--texture-invert));
+}
+@media (prefers-contrast: more), (forced-colors: active), print {
+  body::before { display: none; }
 }
 
 .wrap {

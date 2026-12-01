@@ -19,8 +19,10 @@
 {%- endif -%}
 {%- endfor -%}
 {%- endfor -%}
-{%- for tok in t.semantic.color -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
-  --color-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn %};
+{%- for sg in t.semantic -%}{%- assign g0 = sg[0] | slice: 0 -%}{%- if g0 == "$" -%}{%- continue -%}{%- endif -%}
+{%- for tok in sg[1] -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
+  --{{ sg[0] }}-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn %};
+{%- endfor -%}
 {%- endfor -%}
 {%- for tok in t.project -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
   --project-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn %};
@@ -28,8 +30,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-{%- for tok in t.semantic.color -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
-    --color-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn mode="dark" %};
+{%- for sg in t.semantic -%}{%- assign g0 = sg[0] | slice: 0 -%}{%- if g0 == "$" -%}{%- continue -%}{%- endif -%}
+{%- for tok in sg[1] -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif -%}
+{%- if tok[1]["$extensions"] %}
+    --{{ sg[0] }}-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn mode="dark" %};
+{%- endif -%}
+{%- endfor -%}
 {%- endfor -%}
 {%- for tok in t.project -%}{%- assign k0 = tok[0] | slice: 0 -%}{%- if k0 == "$" -%}{%- continue -%}{%- endif %}
     --project-{{ tok[0] }}: {% assign tn = tok[1] -%}{% include token-value.html node=tn mode="dark" %};
