@@ -22,16 +22,18 @@
   <meta property="og:image" content="{{ og_image | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/fonts/vollkorn-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <style>
 {% include tokens.css %}
 {% include site.css %}
   </style>
 </head>
-<body{% if page.accent %} data-accent="{{ page.accent }}"{% endif %}>
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   {%- unless page.url == "/" %}
   <header class="site-header wrap">
-    <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
+    <p class="role">{{ site.role }}</p>
   </header>
   {%- endunless %}
   <main id="main" class="wrap">
@@ -39,8 +41,8 @@
   </main>
   <footer class="site-footer wrap">
     <hr>
+    <p>Last updated {{ site.time | date: "%-d %B %Y" }}.</p>
     <p>Thank you.</p>
-    <p>Last updated {{ site.time | date: "%-d %B %Y" }}. Made by hand with <a href="https://jekyllrb.com">Jekyll</a>. No cookies, no tracking, no JavaScript.</p>
   </footer>
 </body>
 </html>

@@ -1,5 +1,6 @@
 title: Felipe Coelho Kussik
 description: Felipe Coelho Kussik, a designer from Curitiba, Brasil. Designing for the web since 2007.
+role: Generalist designer, working end to end.
 url: https://seufelipe.me
 lang: en
 email: email@seufelipe.me
@@ -26,8 +27,10 @@ plugins:
 exclude:
   - _README.md
   - _LICENSE.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
   - vendor
   - scripts
+  - images/projects/*.gif
   - .nova

@@ -14,7 +14,7 @@ for f in images/profile.jpg images/projects/*.png images/projects/*.jpg images/p
   w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
   h=$(sips -g pixelHeight "$f" | awk '/pixelHeight/{print $2}')
   if [[ "$f" == *.gif ]]; then
-    # Animated WebP came out no smaller than the GIFs, so GIFs are served as-is.
+    # GIFs are only the originals of the videos (same name, .mp4); they are not published. Their size goes in the JSON.
     widths="[]"
   else
     widths="["

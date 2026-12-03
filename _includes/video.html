@@ -1,0 +1,9 @@
+{%- comment -%}
+  Silent video with the browser's own play button. Nothing plays or downloads until the visitor asks for it.
+  Params: src (e.g. /images/projects/medit14.mp4), alt. The still is images/opt/<name>-poster.webp, the size is in _data/images.json.
+{%- endcomment -%}
+{%- assign vid_file = include.src | split: "/" | last -%}
+{%- assign vid_name = vid_file | split: "." | first -%}
+{%- assign vid = site.data.images[vid_name] -%}
+<video src="{{ include.src | relative_url }}" poster="{{ '/images/opt/' | relative_url }}{{ vid_name }}-poster.webp"{% if vid %} width="{{ vid.width }}" height="{{ vid.height }}"{% endif %}
+  aria-label="{{ include.alt | default: '' | escape }}" controls muted playsinline preload="none"></video>

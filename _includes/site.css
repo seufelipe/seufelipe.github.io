@@ -1,8 +1,14 @@
 /* Everything below reads semantic tokens only (see _data/tokens.json). */
+@font-face { font-family: Vollkorn; src: url(/fonts/vollkorn-regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Vollkorn; src: url(/fonts/vollkorn-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Vollkorn; src: url(/fonts/vollkorn-extrabold.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+/* Georgia resized to match Vollkorn, so the page doesn't jump when the font arrives */
+@font-face { font-family: "Vollkorn fallback"; src: local("Georgia"); size-adjust: 98.4%; ascent-override: 96.7%; descent-override: 44.8%; line-gap-override: 0%; }
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-family: var(--font-family-sans);
+  font-family: var(--font-family-serif);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -55,26 +61,25 @@ body::before {
 }
 .skip-link:focus { transform: none; }
 
-/* Type */
+/* Type: three sizes. Large for page headings, small for the footer, base for everything else. */
 h1, h2, h3 {
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-tight);
   margin-block: var(--space-12) var(--space-4);
 }
-h1 { font-size: var(--font-size-xl); margin-top: var(--space-8); }
-h2 { font-size: var(--font-size-large); }
-h3 { font-size: var(--font-size-base); margin-top: var(--space-8); }
+h1 { font-size: var(--font-size-large); margin-top: var(--space-8); }
+h2, h3 { font-size: var(--font-size-base); }
+h3 { margin-top: var(--space-8); }
 p, ul, ol, dl, figure, blockquote, pre { margin-block: 0 var(--space-4); }
 ul, ol { padding-left: var(--space-6); }
 li + li { margin-top: var(--space-1); }
 strong, b { font-weight: var(--font-weight-bold); }
-small, .muted { color: var(--color-text-muted); }
-small { font-size: var(--font-size-small); }
+small { font-size: inherit; }
 blockquote {
   margin-inline: 0;
   padding-left: var(--space-4);
   border-left: 2px solid var(--color-border);
-  color: var(--color-text-muted);
+  font-style: italic;
 }
 /* Separators: the classic engraved <hr> of hand-made pages */
 hr {
@@ -86,7 +91,7 @@ hr {
 }
 hr + h2 { margin-top: 0; }
 code {
-  font-size: 0.9em;
+  font-size: var(--font-size-base);
   background: var(--color-surface-raised);
   padding: 0.1em 0.3em;
   border-radius: 3px;
@@ -131,31 +136,36 @@ a:focus-visible {
 /* Media */
 img, video { display: block; max-width: 100%; height: auto; }
 figure { margin-inline: 0; }
-figcaption { margin-top: var(--space-2); font-size: var(--font-size-small); color: var(--color-text-muted); }
+figcaption { margin-top: var(--space-2); font-style: italic; }
 
-/* Site header and footer */
-.site-header { padding-block: var(--space-6) 0; }
+/* Site header: the home page's name and role, with the name linking home */
+.site-header { text-align: center; }
+.site-header .name {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-tight);
+  margin-block: var(--space-8) var(--space-4);
+}
+.role { font-style: italic; margin-top: calc(-1 * var(--space-2)); }
 .site-footer {
   padding-block: 0 var(--space-12);
   font-size: var(--font-size-small);
-  color: var(--color-text-muted);
+  font-style: italic;
 }
 .site-footer p { margin-bottom: var(--space-2); }
 
 /* Home */
 .intro-header { text-align: center; margin-bottom: var(--space-8); }
-.intro-header .role { color: var(--color-text-muted); margin-top: calc(-1 * var(--space-2)); }
-.intro-header img { width: 12rem; margin: var(--space-6) auto 0; border-radius: 4px; }
+.intro-header img { width: 12rem; margin: var(--space-6) auto 0; }
 
 /* Entry lists: work and other work */
 .entries { list-style: none; padding: 0; }
 .entries > li + li { margin-top: var(--space-6); }
 .entries p { margin: var(--space-1) 0 0; }
 h2 + h3 { margin-top: 0; }
-.era { font-weight: var(--font-weight-regular); color: var(--color-text-muted); }
+.era { font-weight: var(--font-weight-regular); font-style: italic; }
 
 /* Case studies */
-.case-header .lede { font-size: var(--font-size-large); line-height: var(--font-line-height-tight); }
 .case-header figure { margin-block: var(--space-8); }
 .gallery { display: grid; gap: var(--space-4); margin-block: var(--space-8); }
 @media (min-width: 34rem) {

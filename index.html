@@ -14,11 +14,11 @@ eras:
 <section class="intro" aria-labelledby="name">
   <header class="intro-header">
     <h1 id="name">Felipe Coelho Kussik</h1>
-    <p class="role">Generalist designer, working end to end since 2007.</p>
+    <p class="role">{{ site.role }}</p>
     {% include image.html src="/images/profile.jpg" eager=true sizes="12rem" alt="Felipe on a beach, shading his eyes from the sun and smiling, wearing a white T-shirt that says Good Enough." %}
   </header>
 
-  <p>Hi. It’s Felipe. For almost twenty years I’ve been using design to solve problems: first helping companies and individuals get their business online, then designing products and the design systems behind them.</p>
+  <p>Hi. It’s Felipe. For almost twenty years I’ve been using design to solve problems: first helping people and companies get online, then designing products and the design systems behind them.</p>
 
   <p>Along the way I’ve worked with the most excellent folks, on everything from static one-pagers to e-commerce sites with thousands of products.</p>
 
@@ -34,13 +34,10 @@ eras:
   {%- assign jobs = site.data.timeline | where: "era", era.key %}
   {%- for job in jobs %}
   <li>
-    <strong>{{ job.role }}</strong>, {{ job.org }}<span class="muted">, {{ job.place }}</span>
+    <strong>{{ job.role }}</strong>, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}, <i>{{ job.place }}</i>
     {%- if job.text %}
     <p>{{ job.text }}</p>
     {%- endif %}
-    {%- for paragraph in job.more %}
-    <p>{{ paragraph }}</p>
-    {%- endfor %}
     {%- if job.project %}
     {%- assign case = site.projects | where_exp: "p", "p.slug == job.project" | first %}
     <p><a href="{{ case.url | relative_url }}">Case study: {{ case.title }}</a></p>
@@ -61,10 +58,10 @@ eras:
     I co-founded <strong>Movimento Seinfeld</strong>, where nearly 50 people wrote about <em>Seinfeld</em> one episode at a time, in the order they first aired. We published 93 texts between 2009 and 2014. I edited and published every one, and built the site.
   </li>
   <li>
-    I co-founded <strong>Interbarney</strong>, a network of blogs run by friends. We were the fastest-growing blog network in Brasil. By 2013 it had 41 blogs and 63 users, and it had wound down by 2019.
+    I co-founded <strong>Interbarney</strong>, a network of blogs run by friends. We were the fastest-growing blog network in Brasil. By 2013 it had 41 blogs, and it had wound down by 2019.
   </li>
   <li>
-    I spoke at several WordCamps in Brasil, helped organise the first WordCamp Brasil, and helped with the first official Brazilian Portuguese translation of WordPress.
+    I spoke at several WordCamps in Brasil, helped organise the first WordCamp Brasil, and contributed to the first official <a href="https://br.wordpress.org">Brazilian Portuguese translation of WordPress</a>.
   </li>
 </ul>
 
@@ -72,16 +69,16 @@ eras:
 
 <h2 id="not-work">Not work</h2>
 <ul>
-  <li>I studied Graphic Design at PUC, in Curitiba.</li>
-  <li><a href="https://letterboxd.com/seufelipe/">I enjoy watching films</a>. My favourite director is Kelly Reichardt.</li>
+  <li>I studied Graphic Design at <a href="https://www.pucpr.br">PUC</a>, in Curitiba.</li>
+  <li>I enjoy watching films. My favourite director is <a href="https://letterboxd.com/director/kelly-reichardt/">Kelly Reichardt</a>.</li>
   <li>I’ve maintained a blog on and off since the early 2000s. The latest one even has its own domain: <a href="https://seufelipe.blog">seufelipe.blog</a>.</li>
   <li>I play football once a week.</li>
   <li>If I went on Mastermind, my specialist subject would be <em>The Legend of Zelda: Breath of the Wild</em>.</li>
-  <li>My desert island record is <em>Sky Blue Sky</em>, by Wilco.</li>
+  <li>My desert island record is <a href="https://en.wikipedia.org/wiki/Sky_Blue_Sky"><em>Sky Blue Sky</em></a>, by Wilco.</li>
   <li>I started running a few months ago. My longest distance is 10k.</li>
-  <li>I won two bake-offs in a row.</li>
+  <li>While at ZF, I won two bake-offs in a row.</li>
   <li>I was an extra in the third season of <em>Vikings</em>.</li>
-  <li>I took barista training lessons a few years ago when I was considering changing careers.</li>
+  <li>I took barista lessons a few years ago when I was considering changing careers.</li>
 </ul>
 
 <hr>
@@ -89,6 +86,6 @@ eras:
 <h2 id="links">Links</h2>
 <ul>
   {%- for link in site.data.links %}
-  <li>{{ link.title }}: <a href="{{ link.url }}">{{ link.label | default: link.url | remove: "https://" | remove: "www." | remove: "mailto:" }}</a>{% if link.note %} <span class="muted">({{ link.note }})</span>{% endif %}</li>
+  <li>{{ link.title }}: <a href="{{ link.url }}">{{ link.label | default: link.url | remove: "https://" | remove: "www." | remove: "mailto:" }}</a>{% if link.note %} <i>({{ link.note }})</i>{% endif %}</li>
   {%- endfor %}
 </ul>

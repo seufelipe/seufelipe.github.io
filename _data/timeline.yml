@@ -1,30 +1,26 @@
 # Work, newest first, grouped into eras on the home page (`era`, see index.html front matter).
-# `when` is shown on case-study pages only. `more` holds extra paragraphs, HTML allowed. `project` links to a case study in _projects (by slug).
-# Facts must match the CV.
+# `when` is shown on case-study pages only. `project` links to a case study in _projects (by slug).
+# `url` links the org name. `text` can hold HTML links. Facts must match the CV.
 
 - when: 2022–2026
   era: products
   role: Product Designer
   org: ZF
+  url: https://www.zf.com
   place: Dublin
   project: vandy
   text: >-
-    Built the design system behind Vandy, a fleet management product for small
-    businesses, with two front-end engineers. I pushed for dark mode from day one,
-    so the interface would be ready to carry other brands later. It did. Towards the
-    end I was prototyping in Claude Code and turning those prototypes into Figma
-    screens.
+    I built the design system behind <a href="https://www.vandy.pro">Vandy</a>, a fleet management product for small businesses, with two front-end engineers. Towards the end I was prototyping in Claude Code and turning those prototypes into Figma screens.
 
 - when: 2021–2022
   era: products
   role: Designer
   org: Clubforce
+  url: https://clubforce.com
   place: Galway, mostly remote
   project: clubforce
   text: >-
-    Took the design system from audit to delivery, on top of Material UI, with two
-    contractors and a few squads of engineers. Co-designed the first version of the
-    mobile app. Took the train to Galway about once a month.
+    I took the design system from audit to delivery, with two contractors and a few squads of engineers. The Figma library was based on Material UI. I co-designed the first version of the mobile app, and took the train to Galway about once a month.
 
 - when: 2018–2020
   era: products
@@ -33,28 +29,25 @@
   place: Dublin
   project: medit
   text: >-
-    The only designer at a small healthtech startup. I picked up where an agency left
-    off and looked after the iOS, Android and web apps, from research to QA, until the
-    company wound down. Also did a rebrand along the way.
+    I was the only designer at a small healthtech startup. Picking up where an agency left off, I looked after the iOS, Android and web apps, from research to QA, until the company wound down. Along the way I also did a rebrand.
 
 - when: 2014–2018
   era: websites
   role: Web Designer
   org: The Website Shop
+  url: https://thewebsiteshop.ie
   place: Dublin
   text: >-
-    One of four people looking after more than 200 client websites, Michelin-starred
-    restaurants among them, on WordPress, Squarespace and Shopify. I wrote scripts and small plugins so we didn’t have to
-    do the boring things twice.
+    I was one of four people looking after more than 200 client websites at this brick-and-mortar website shop. I wrote scripts and small plugins so we didn’t have to do the boring things twice.
 
 - when: "2014"
   era: websites
   role: Designer
   org: Hacklab
-  place: São Paulo, from Ireland
+  url: https://hacklab.com.br
+  place: São Paulo, from Dublin
   text: >-
-    Worked on Mapas Culturais, an open-source platform for finding cultural events
-    nearby, in a remote team of four. My first fully remote job!
+    I worked on <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, an open-source platform for finding cultural events nearby, in a team of four. My first fully remote job: the company was in Brasil, and I had just moved to Dublin.
 
 - when: 2009–2021
   era: websites
@@ -62,27 +55,13 @@
   org: Clearfix
   place: Curitiba
   text: >-
-    A small design and development studio I co-ran on the side for twelve years, for
-    agencies, artists and cultural organisations, including a major film festival.
-  more:
-    - >-
-      Two of those artists were photographers.
-      <a href="https://carolquintanilha.com.br"><strong>Carol Quintanilha</strong></a>
-      is also a documentary filmmaker in São Paulo, and her site is still the one I
-      built. <strong>Simone Maurina</strong> had a studio in Curitiba for the little
-      ones: babies, children and mums-to-be. I built her site and redesigned it a few
-      years later. Both used a file-based CMS, so they could update their portfolios
-      by dragging folders over FTP.
-    - >-
-      Two were bands of friends: <strong>Bazar Pamplona</strong>, for their second
-      album, <em>Todo Futuro é Fabuloso</em> (short deadline, tiny budget, lovely
-      artwork), and <strong>Banda Gentileza</strong>.
+    I co-ran a small design and development studio on the side for twelve years, for agencies, <a href="https://carolquintanilha.com.br">photographers</a>, indie rock bands and cultural organisations, including <a href="https://olhardecinema.com.br">a major film festival</a>.
 
 - when: 2007–2009
   era: websites
   role: Web Designer
   org: Ethymos
+  url: https://ethymos.com.br
   place: Curitiba
   text: >-
-    Websites for a major Brazilian political party, in a team of designers,
-    developers, photographers and journalists.
+    I designed websites for <a href="https://pt.org.br">a major Brazilian political party</a>, <a href="https://ethymos.com.br/portfolio/coletivo-soylocoporti/">a collective</a> and <a href="https://ethymos.com.br/portfolio/terra-de-direitos/">a human rights organisation</a>, in a team of designers, developers, photographers and journalists.

@@ -7,3 +7,4 @@ vendor
 config.codekit3
 .nova
 .bundle
+.claude

@@ -8,7 +8,12 @@
   {%- for image in images -%}
   {%- assign i = forloop.index0 -%}
   {%- assign alt = alts[i] | strip -%}
+  {%- assign ext = image | split: "." | last -%}
+  {%- if ext == "mp4" %}
+  {% include video.html src=image alt=alt %}
+  {%- else %}
   {% include image.html src=image alt=alt %}
+  {%- endif -%}
   {%- endfor -%}
   {%- if include.caption %}
   <figcaption>{{ include.caption }}</figcaption>
