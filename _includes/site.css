@@ -106,14 +106,7 @@ a {
 }
 a:hover { text-decoration-thickness: calc(2 * var(--link-underline-thickness)); }
 a:active { color: var(--color-accent-active); }
-/* External links get a trailing up-right arrow. Decorative, so hidden from screen readers. */
-a[href^="http"]:not([href^="https://seufelipe.me"])::after {
-  content: "\2197\FE0E" / "";
-  display: inline-block;
-  margin-left: 0.15em;
-  text-decoration: none;
-}
-/* Back links get a leading left arrow. */
+/* Back links get a leading left arrow. Decorative, so hidden from screen readers. */
 a.back::before {
   content: "\2190\FE0E" / "";
   display: inline-block;
