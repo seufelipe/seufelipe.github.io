@@ -1,7 +1,7 @@
 {%- comment -%} Generated from _data/tokens.json. Edit the JSON, not this file. {%- endcomment -%}
 {%- assign t = site.data.tokens -%}
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* both modes are light surfaces, so keep light form controls and scrollbars */
 {%- for group in t -%}
 {%- assign gk = group[0] -%}{%- assign g0 = gk | slice: 0 -%}
 {%- if g0 == "$" or gk == "semantic" -%}{%- continue -%}{%- endif -%}

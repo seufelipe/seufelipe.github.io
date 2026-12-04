@@ -11,9 +11,9 @@
   {%- assign description = page.description | default: site.description | strip_html | normalize_whitespace | xml_escape %}
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ site.data.tokens.color.neutral['0']['$value'] }}">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ site.data.tokens.color.neutral['950']['$value'] }}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ site.data.tokens.color.slate['50']['$value'] }}">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ site.data.tokens.color.slate['300']['$value'] }}">
   <meta property="og:title" content="{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
   <meta property="og:description" content="{{ description }}">
   {%- assign og_image = page.featured_image | default: "/images/social.jpg" -%}
