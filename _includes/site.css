@@ -150,7 +150,6 @@ figcaption { margin-top: var(--space-2); font-style: italic; }
 .site-footer {
   padding-block: 0 var(--space-12);
   font-size: var(--font-size-small);
-  font-style: italic;
 }
 .site-footer p { margin-bottom: var(--space-2); }
 
