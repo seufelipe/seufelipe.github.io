@@ -21,8 +21,7 @@ body {
   isolation: isolate;
   display: flow-root; /* keeps child margins inside, so the texture reaches the top */
   min-height: 100vh;
-  /* Lamp glow at the top: invisible in light mode, where glow and surface match */
-  background: radial-gradient(farthest-side at 50% 0, var(--color-surface-glow), var(--color-surface)) top / 100% 90vh no-repeat, var(--color-surface);
+  background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--font-size-base);
   line-height: var(--font-line-height-body);
