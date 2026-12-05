@@ -13,9 +13,10 @@
   {%- assign tr = job[lang] %}
   {%- assign role = tr.role | default: job.role %}
   {%- assign place = tr.place | default: job.place %}
+  {%- assign duration = tr.duration | default: job.duration %}
   {%- assign text = tr.text | default: job.text %}
   <li>
-    <strong>{{ role }}</strong>, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}, <i>{{ place }}</i>
+    <strong>{{ role }}</strong>, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}, <i>{{ place }}{% if duration %}, {{ duration }}{% endif %}</i>
     {%- if text %}
     <p>{{ text }}</p>
     {%- endif %}

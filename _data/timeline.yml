@@ -1,7 +1,7 @@
 # Work, newest first, grouped into eras on the home page (`era`, see index.html front matter).
-# `when` is shown on case-study pages only. `project` links to a case study in _projects (by slug).
+# `when` is shown on case-study pages only; `duration` (rounded, as Felipe counts it) on the home page. `project` links to a case study in _projects (by slug).
 # `url` links the org name. `text` can hold HTML links. Facts must match the CV.
-# `pt-BR` holds the Portuguese role, place and text; a field left out there falls back to English.
+# `pt-BR` holds the Portuguese role, place, duration and text; a field left out there falls back to English.
 
 - when: 2022–2026
   era: products
@@ -9,12 +9,14 @@
   org: ZF
   url: https://www.zf.com
   place: Dublin
+  duration: 4 years
   project: vandy
   text: >-
     I built the design system behind <a href="https://www.vandy.pro">Vandy</a>, a fleet management product for small businesses, with two front-end engineers. Towards the end I was prototyping in Claude Code and turning those prototypes into Figma screens.
   pt-BR:
     role: Product Designer
     place: Dublin
+    duration: 4 anos
     text: >-
       Construí o design system do <a href="https://www.vandy.pro">Vandy</a>, um produto de gestão de frotas para pequenas empresas, junto com dois engenheiros de front-end. Perto do fim, eu estava prototipando no Claude Code e transformando esses protótipos em telas no Figma.
 
@@ -24,12 +26,14 @@
   org: Clubforce
   url: https://clubforce.com
   place: Galway, mostly remote
+  duration: 2 years
   project: clubforce
   text: >-
     I took the design system from audit to delivery, with two contractors and a few squads of engineers. The Figma library was based on Material UI. I co-designed the first version of the mobile app, and took the train to Galway about once a month.
   pt-BR:
     role: Designer
     place: Galway, quase sempre remoto
+    duration: 2 anos
     text: >-
       Levei o design system da auditoria à entrega, com dois prestadores de serviço e alguns squads de engenharia. A biblioteca no Figma era baseada no Material UI. Co-desenhei a primeira versão do app e pegava o trem para Galway mais ou menos uma vez por mês.
 
@@ -38,12 +42,14 @@
   role: Product Designer
   org: Medit
   place: Dublin
+  duration: 2 years
   project: medit
   text: >-
     I was the only designer at a small healthtech startup. Picking up where an agency left off, I looked after the iOS, Android and web apps, from research to QA, until the company wound down. Along the way I also did a rebrand.
   pt-BR:
     role: Product Designer
     place: Dublin
+    duration: 2 anos
     text: >-
       Eu era o único designer de uma pequena startup de saúde. Continuando de onde uma agência tinha parado, cuidei dos apps de iOS, Android e web, da pesquisa ao QA, até a empresa encerrar as atividades. No meio do caminho, também fiz um rebrand.
 
@@ -53,11 +59,13 @@
   org: The Website Shop
   url: https://thewebsiteshop.ie
   place: Dublin
+  duration: 4 years
   text: >-
     I was one of four people looking after more than 200 client websites at this brick-and-mortar website shop. I wrote scripts and small plugins so we didn’t have to do the boring things twice.
   pt-BR:
     role: Web Designer
     place: Dublin
+    duration: 4 anos
     text: >-
       Eu era uma das quatro pessoas cuidando de mais de 200 sites de clientes nesta loja de sites com porta para a rua. Escrevi scripts e pequenos plugins para a gente não ter que fazer as coisas chatas duas vezes.
 
@@ -67,11 +75,13 @@
   org: Hacklab
   url: https://hacklab.com.br
   place: São Paulo, from Dublin
+  duration: 9 months
   text: >-
     I worked on <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, an open-source platform for finding cultural events nearby, in a team of four. My first fully remote job: the company was in Brasil, and I had just moved to Dublin.
   pt-BR:
     role: Designer
     place: São Paulo, trabalhando de Dublin
+    duration: 9 meses
     text: >-
       Trabalhei no <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, uma plataforma de código aberto para encontrar eventos culturais por perto, num time de quatro pessoas. Meu primeiro trabalho totalmente remoto: a empresa era do Brasil, e eu tinha acabado de me mudar para Dublin.
 
@@ -80,12 +90,14 @@
   role: Co-founder
   org: Clearfix
   place: Curitiba
+  duration: 12 years
   project: clearfix
   text: >-
     I co-ran a small design and development studio on the side for twelve years, for agencies, photographers, indie rock bands and cultural organisations, including a major film festival.
   pt-BR:
     role: Cofundador
     place: Curitiba
+    duration: 12 anos
     text: >-
       Por doze anos, toquei em paralelo um pequeno estúdio de design e desenvolvimento, atendendo agências, fotógrafos, bandas de rock indie e organizações culturais, incluindo um grande festival de cinema.
 
@@ -95,10 +107,12 @@
   org: Ethymos
   url: https://ethymos.com.br
   place: Curitiba
+  duration: 2 years
   text: >-
     I designed websites for <a href="https://pt.org.br">a major Brazilian political party</a>, <a href="https://ethymos.com.br/portfolio/coletivo-soylocoporti/">a collective</a> and <a href="https://ethymos.com.br/portfolio/terra-de-direitos/">a human rights organisation</a>, in a team of designers, developers, photographers and journalists.
   pt-BR:
     role: Web Designer
     place: Curitiba
+    duration: 2 anos
     text: >-
       Fiz o design de sites para <a href="https://pt.org.br">um grande partido político brasileiro</a>, <a href="https://ethymos.com.br/portfolio/coletivo-soylocoporti/">um coletivo</a> e <a href="https://ethymos.com.br/portfolio/terra-de-direitos/">uma organização de direitos humanos</a>, num time de designers, desenvolvedores, fotógrafos e jornalistas.
