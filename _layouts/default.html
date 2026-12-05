@@ -1,20 +1,26 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign i18n = site.data.i18n[lang] -%}
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang }}">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- if page.url == "/" %}
+  {%- if page.home %}
   <title>{{ site.title }}</title>
   {%- else %}
   <title>{{ page.title }} · {{ site.title }}</title>
   {%- endif %}
-  {%- assign description = page.description | default: site.description | strip_html | normalize_whitespace | xml_escape %}
+  {%- assign description = page.description | default: i18n.description | strip_html | normalize_whitespace | xml_escape %}
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.alternate %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ page.alternate_lang }}" href="{{ page.alternate | absolute_url }}">
+  {%- endif %}
   <meta name="color-scheme" content="light">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ site.data.tokens.color.slate['50']['$value'] }}">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ site.data.tokens.color.slate['300']['$value'] }}">
-  <meta property="og:title" content="{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
+  <meta property="og:title" content="{% if page.home %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
   <meta property="og:description" content="{{ description }}">
   {%- assign og_image = page.featured_image | default: "/images/social.jpg" -%}
   {%- assign og_first = og_image | slice: 0 -%}
@@ -29,11 +35,11 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  {%- unless page.url == "/" %}
+  <a class="skip-link" href="#main">{{ i18n.skip }}</a>
+  {%- unless page.home %}
   <header class="site-header wrap">
     <p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
-    <p class="role">{{ site.role }}</p>
+    <p class="role">{{ i18n.role }}</p>
   </header>
   {%- endunless %}
   <main id="main" class="wrap">
@@ -41,8 +47,17 @@
   </main>
   <footer class="site-footer wrap">
     <hr>
-    <p><a href="https://contemporary-home-computing.org/prof-dr-style/">Prof. Dr.</a> version <span aria-hidden="true">×</span> Last updated {{ site.time | date: "%-d %B %Y" }}.</p>
-    <p>Thank you.</p>
+    {%- assign day = site.time | date: "%-d" %}
+    {%- assign month = site.time | date: "%-m" | minus: 1 %}
+    {%- assign month = i18n.months[month] %}
+    {%- assign year = site.time | date: "%Y" %}
+    {%- assign updated = i18n.date_format | replace: "%d", day | replace: "%m", month | replace: "%Y", year %}
+    {%- if page.alternate %}
+    {%- assign other = site.data.i18n[page.alternate_lang] %}
+    <p><a href="{{ page.alternate | relative_url }}" hreflang="{{ page.alternate_lang }}" lang="{{ page.alternate_lang }}">{{ other.this_version }}</a></p>
+    {%- endif %}
+    <p>{{ i18n.prof_dr }} <span aria-hidden="true">×</span> {{ i18n.updated }} {{ updated }}.</p>
+    <p>{{ i18n.thanks }}</p>
   </footer>
 </body>
 </html>

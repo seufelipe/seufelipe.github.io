@@ -2,6 +2,9 @@
 title: Home
 description: Felipe Coelho Kussik, a generalist designer from Curitiba, Brasil. Designing for the web, end to end, since 2007.
 featured_image: /images/social.jpg
+home: true
+alternate: /pt/
+alternate_lang: pt-BR
 redirect_from:
   - /about
 eras:
@@ -14,7 +17,7 @@ eras:
 <section class="intro" aria-labelledby="name">
   <header class="intro-header">
     <h1 id="name">Felipe Coelho Kussik</h1>
-    <p class="role">{{ site.role }}</p>
+    <p class="role">{{ site.data.i18n.en.role }}</p>
     {% include image.html src="/images/profile.jpg" eager=true sizes="12rem" alt="Felipe on a beach, shading his eyes from the sun and smiling, wearing a white T-shirt that says Good Enough." %}
   </header>
 
@@ -28,24 +31,7 @@ eras:
 <hr>
 
 <h2 id="work">Work</h2>
-{%- for era in page.eras %}
-<h3 class="era">{{ era.label }}</h3>
-<ul class="entries">
-  {%- assign jobs = site.data.timeline | where: "era", era.key %}
-  {%- for job in jobs %}
-  <li>
-    <strong>{{ job.role }}</strong>, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}, <i>{{ job.place }}</i>
-    {%- if job.text %}
-    <p>{{ job.text }}</p>
-    {%- endif %}
-    {%- if job.project %}
-    {%- assign case = site.projects | where_exp: "p", "p.slug == job.project" | first %}
-    <p><a href="{{ case.url | relative_url }}">Case study: {{ case.title }}</a></p>
-    {%- endif %}
-  </li>
-  {%- endfor %}
-</ul>
-{%- endfor %}
+{% include work.html %}
 
 <hr>
 
@@ -84,8 +70,4 @@ eras:
 <hr>
 
 <h2 id="links">Links</h2>
-<ul>
-  {%- for link in site.data.links %}
-  <li>{{ link.title }}: <a href="{{ link.url }}">{{ link.label | default: link.url | remove: "https://" | remove: "www." | remove: "mailto:" }}</a>{% if link.note %} <i>({{ link.note }})</i>{% endif %}</li>
-  {%- endfor %}
-</ul>
+{% include links.html %}

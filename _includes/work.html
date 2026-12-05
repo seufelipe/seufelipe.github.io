@@ -1,0 +1,32 @@
+{%- comment -%}
+  The Work list on a home page. Eras come from the page's front matter;
+  jobs from _data/timeline.yml, with each job's translated fields under its language key.
+  A case study is linked only from the home page in its own language.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign i18n = site.data.i18n[lang] -%}
+{%- for era in page.eras %}
+<h3 class="era">{{ era.label }}</h3>
+<ul class="entries">
+  {%- assign jobs = site.data.timeline | where: "era", era.key %}
+  {%- for job in jobs %}
+  {%- assign tr = job[lang] %}
+  {%- assign role = tr.role | default: job.role %}
+  {%- assign place = tr.place | default: job.place %}
+  {%- assign text = tr.text | default: job.text %}
+  <li>
+    <strong>{{ role }}</strong>, {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}, <i>{{ place }}</i>
+    {%- if text %}
+    <p>{{ text }}</p>
+    {%- endif %}
+    {%- if job.project %}
+    {%- assign case = site.projects | where_exp: "p", "p.slug == job.project" | first %}
+    {%- assign case_lang = case.lang | default: site.lang %}
+    {%- if case_lang == lang %}
+    <p><a href="{{ case.url | relative_url }}">{{ i18n.case_study }} {{ case.title }}</a></p>
+    {%- endif %}
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endfor %}

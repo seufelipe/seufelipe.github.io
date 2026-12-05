@@ -1,11 +1,16 @@
 # The Links section on the home page.
+# `pt-BR` holds the Portuguese title and note. When it's there, a note left out is dropped.
 - title: Email
   url: mailto:email@seufelipe.me
   label: email@seufelipe.me
+  pt-BR:
+    title: E-mail
 - title: Blog
   url: https://seufelipe.blog
   label: seufelipe.blog
   note: in Portuguese
+  pt-BR:
+    title: Blog
 - title: Letterboxd
   url: https://letterboxd.com/seufelipe/
 - title: Bluesky

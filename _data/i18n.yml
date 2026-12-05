@@ -1,0 +1,27 @@
+# Interface text for each language, keyed by the page's `lang` (see _config.yml for the default).
+# The layout reads these as `i18n`. Keep the same keys in every language.
+# `this_version` names this language in itself, for the link to it from the other language's footer.
+
+en:
+  role: Generalist designer, working end to end.
+  description: Felipe Coelho Kussik, a designer from Curitiba, Brasil. Designing for the web since 2007.
+  skip: Skip to content
+  prof_dr: <a href="https://contemporary-home-computing.org/prof-dr-style/">Prof. Dr.</a> version
+  updated: Last updated
+  thanks: Thank you.
+  this_version: English version
+  case_study: "Case study:"
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  date_format: "%d %m %Y"
+
+pt-BR:
+  role: Designer generalista, trabalhando de ponta a ponta.
+  description: Felipe Coelho Kussik, designer de Curitiba, Brasil. Fazendo design para a web desde 2007.
+  skip: Pular para o conteúdo
+  prof_dr: Versão <a href="https://contemporary-home-computing.org/prof-dr-style/">Prof. Dr.</a>
+  updated: Atualizado em
+  thanks: Obrigado.
+  this_version: Versão em português
+  case_study: "Estudo de caso:"
+  months: [janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+  date_format: "%d de %m de %Y"

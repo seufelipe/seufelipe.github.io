@@ -1,0 +1,13 @@
+{%- comment -%}
+  The Links list on a home page, from _data/links.yml, with translated fields under each link's language key.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+<ul>
+  {%- for link in site.data.links %}
+  {%- assign tr = link[lang] %}
+  {%- assign title = tr.title | default: link.title %}
+  {%- assign note = link.note %}
+  {%- if tr %}{% assign note = tr.note %}{% endif %}
+  <li>{{ title }}: <a href="{{ link.url }}">{{ link.label | default: link.url | remove: "https://" | remove: "www." | remove: "mailto:" }}</a>{% if note %} <i>({{ note }})</i>{% endif %}</li>
+  {%- endfor %}
+</ul>
