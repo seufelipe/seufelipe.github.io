@@ -5,6 +5,8 @@
   label: email@seufelipe.me
   pt-BR:
     title: E-mail
+- title: LinkedIn
+  url: https://www.linkedin.com/in/seufelipe/
 - title: Blog
   url: https://seufelipe.blog
   label: seufelipe.blog
@@ -14,8 +16,6 @@
 - title: Letterboxd
   url: https://letterboxd.com/seufelipe/
 - title: Bluesky
-  url: https://bsky.app/profile/seufelipe.bsky.social
+  url: https://bsky.app/profile/seufelipe.me
 - title: GitHub
   url: https://github.com/seufelipe
-- title: LinkedIn
-  url: https://www.linkedin.com/in/seufelipe/
