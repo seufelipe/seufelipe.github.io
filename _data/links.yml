@@ -1,5 +1,5 @@
 # The Links section on the home page.
-# `pt-BR` holds the Portuguese title and note. When it's there, a note left out is dropped.
+# `pt-BR` holds the Portuguese title, note, url and label. When it's there, a note left out is dropped.
 - title: Email
   url: mailto:email@seufelipe.me
   label: email@seufelipe.me
@@ -7,6 +7,13 @@
     title: E-mail
 - title: LinkedIn
   url: https://www.linkedin.com/in/seufelipe/
+- title: CV
+  url: /cv/
+  label: seufelipe.me/cv
+  pt-BR:
+    title: Currículo
+    url: /br/cv/
+    label: seufelipe.me/br/cv
 - title: Blog
   url: https://seufelipe.blog
   label: seufelipe.blog

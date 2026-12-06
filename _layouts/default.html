@@ -1,7 +1,7 @@
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign i18n = site.data.i18n[lang] -%}
 <!doctype html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}"{% if page.paper %} class="paper"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,8 +18,12 @@
   <link rel="alternate" hreflang="{{ page.alternate_lang }}" href="{{ page.alternate | absolute_url }}">
   {%- endif %}
   <meta name="color-scheme" content="light">
+  {%- if page.paper %}
+  <meta name="theme-color" content="{{ site.data.tokens.color.slate.white['$value'] }}">
+  {%- else %}
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ site.data.tokens.color.slate['50']['$value'] }}">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ site.data.tokens.color.slate['300']['$value'] }}">
+  {%- endif %}
   <meta property="og:title" content="{% if page.home %}{{ site.title }}{% else %}{{ page.title }}{% endif %}">
   <meta property="og:description" content="{{ description }}">
   {%- assign og_image = page.featured_image | default: "/images/social.jpg" -%}
@@ -36,7 +40,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">{{ i18n.skip }}</a>
-  {%- unless page.home %}
+  {%- unless page.home or page.hide_site_header %}
   <header class="site-header wrap">
     <p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
     <p class="role">{{ i18n.role }}</p>

@@ -164,6 +164,35 @@ h2 + h3 { margin-top: 0; }
   .gallery[data-columns="3"] { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* Paper pages (front matter `paper: true`): plain white, no texture, in both modes */
+html.paper { --color-surface: var(--color-paper); }
+html.paper body::before { display: none; }
+html.paper hr { border-bottom: 0; }
+
+/* CV: laid out like the PDF, left-aligned, with dash bullets */
+.cv-header h1 { margin-bottom: var(--space-2); }
+.cv-header p { margin-bottom: var(--space-1); }
+.cv ul { padding-left: var(--space-4); }
+.cv li { list-style-type: "\2013\00a0\00a0"; }
+.cv-job { margin-bottom: var(--space-6); }
+.cv-job h3, .cv h2 + h3, .cv p + h3 { margin-block: 0; }
+.cv p + h3 { margin-top: var(--space-4); }
+.cv-when { font-style: italic; margin-bottom: var(--space-2); }
+.cv-job ul { margin-bottom: var(--space-2); }
+
+/* Print: the CV (or any page) on paper, without the site's chrome */
+@media print {
+  @page { margin: 2cm; }
+  html, body { background: var(--color-paper); color: var(--color-ink); }
+  body { min-height: 0; }
+  a, a:active { color: inherit; text-decoration: none; }
+  hr { border-top: 0.5pt solid var(--color-ink); border-bottom: 0; }
+  .skip-link, .site-footer, .cv-end, .cv-back, .cv a[href^="/project/"] { display: none; }
+  .cv-job, .cv-earlier { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  hr { margin-block: var(--space-4); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
