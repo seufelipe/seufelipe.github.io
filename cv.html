@@ -9,7 +9,8 @@ alternate_lang: pt-BR
 ---
 {%- comment -%}
   The CV as a web page, laid out like the PDF: header, summary, skills, experience, education, languages.
-  Copy is based on the CV, rewritten in the site's voice and checked against its confirmed facts.
+  Copy is based on the CV and the case studies. It is technical, for hiring managers; the home page is the personal one.
+  Don't reuse the home page's wording here, and keep friends' and clients' names on the home page.
   No phone number and no references line: this repo is public.
 {%- endcomment -%}
 <article class="cv">
@@ -22,12 +23,12 @@ alternate_lang: pt-BR
   <hr>
 
   <h2>Summary</h2>
-  <p>I’m a designer with almost twenty years on the web: first websites, then products and the design systems behind them. Most recently I built a multi-brand, multi-language design system with two front-end engineers. I work closely with engineering, and I use Claude Code and the Figma MCP server for prototyping, accessibility work and documentation. I’m at my best working with other people.</p>
+  <p>Designer specialising in design systems: tokens, component libraries, and multi-brand, multi-language theming in Figma, built alongside front-end engineers. Almost twenty years on the web, from hand-coded websites to product work at ZF, Clubforce and Medit. Prototypes in code with Claude Code and the Figma MCP server.</p>
 
   <hr>
 
   <h2>Skills</h2>
-  <p>Figma · Figma MCP · Storybook · MUI (Material UI) · Design Tokens · Component Libraries · Multi-brand &amp; White-label Theming · Design-Engineering Handoff · Responsive Web · iOS (HIG) · Android (Material Design) · Accessibility (WCAG) · Claude Code · Prototyping · User Research · Usability Testing · Agile / Scrum</p>
+  <p>Figma · Figma MCP · Storybook · MUI (Material UI) · Design Tokens · Component Libraries · Multi-brand &amp; White-label Theming · Design-Engineering Handoff · HTML &amp; CSS · WordPress · Responsive Web · iOS (HIG) · Android (Material Design) · Accessibility (WCAG) · Claude Code · Prototyping · User Research · Usability Testing · Agile / Scrum</p>
 
   <hr>
 
@@ -37,12 +38,14 @@ alternate_lang: pt-BR
     <h3 id="job-zf">Product Designer @ <a href="https://www.zf.com">ZF</a></h3>
     <p class="cv-when">Dublin, Ireland · 2022–2026</p>
     <ul>
-      <li>Built and maintained the design system behind <a href="https://www.vandy.pro">Vandy</a>, a fleet management product for small businesses, with two front-end engineers: token-based, multi-brand and multi-language, on Figma variables for colour, text and spacing</li>
-      <li>Built around 20 components for fleet managers, support staff and hardware installers, so new brands and languages worked without a redesign</li>
-      <li>Made an internal tool with Claude Code that turns a customer’s logo into a colour palette that passes WCAG, for setting up new white-label brands</li>
-      <li>Used AI to document component states, edge cases and exceptions faster, and to make illustrations</li>
-      <li>Turned user stories into prototypes and specs in Claude Code, then into Figma screens with the Figma MCP server</li>
-      <li>Met marketing, support and product every two weeks to go through user feedback, and brought what kept coming up into design system decisions</li>
+      <li>Design system for <a href="https://www.vandy.pro">Vandy</a>, a fleet management platform for SMEs, built with two front-end engineers: Figma variables for colour, type and spacing, with each brand as its own set of values</li>
+      <li>Around 20 components for fleet managers, support staff and hardware installers, documented in Figma and Storybook, working in any language and any brand’s colours</li>
+      <li>Pushed for dark mode from day one, which later made white-label brands possible</li>
+      <li>Ran user research with an external agency and a Product Owner; later extended the agency’s personas with usage analytics, adding driver personas and fleet admins from more countries</li>
+      <li>Built an internal tool with Claude Code that generates WCAG-compliant palettes from a customer’s logo</li>
+      <li>Used AI to document component states and edge cases, and to make illustrations</li>
+      <li>Prototyped user stories in Claude Code, with spec files, and turned them into Figma screens through the Figma MCP server</li>
+      <li>Reviewed user feedback with marketing, support and product every two weeks, and fed recurring themes into the design system</li>
     </ul>
     <p><a href="{{ '/project/vandy' | relative_url }}">Case study: Vandy</a></p>
   </section>
@@ -51,11 +54,12 @@ alternate_lang: pt-BR
     <h3 id="job-clubforce">First Designer @ <a href="https://clubforce.com">Clubforce</a></h3>
     <p class="cv-when">Galway, Ireland · 2021–2022</p>
     <ul>
-      <li>Took the design system from audit to delivery, with two contractors and a few squads of engineers</li>
-      <li>Built and documented the Figma component library, based on Material UI</li>
-      <li>Introduced design tokens, so design and engineering used the same names for the same things</li>
-      <li>Co-designed the first version of the mobile app, from research to handoff</li>
-      <li>Ran workshops, reviewed our design tools and tidied up how we worked</li>
+      <li>Audited an interface built from Angular Material, Bootstrap and custom components, then delivered a Figma library based on Material UI, following Atomic Design, with documentation for every component</li>
+      <li>Worked with two contractors and several engineering squads</li>
+      <li>Design tokens for club websites: clubs picked primary and secondary colours, which updated CSS variables</li>
+      <li>Ran usability tests on the club lotto setup (licences, Stripe, recurring draws) with the customer care team, and used them to prioritise stories</li>
+      <li>Co-designed the mobile companion app’s first version, from research to engineering handoff</li>
+      <li>With the Head of Product, ran talks and workshops for the whole company, and set up a design blog and design channels in Slack and Confluence</li>
     </ul>
     <p><a href="{{ '/project/clubforce' | relative_url }}">Case study: Clubforce</a></p>
   </section>
@@ -64,9 +68,10 @@ alternate_lang: pt-BR
     <h3 id="job-medit">Product Designer @ Medit</h3>
     <p class="cv-when">Dublin, Ireland · 2018–2020</p>
     <ul>
-      <li>Design team of one at a small healthtech startup, looking after the product until the company wound down</li>
-      <li>Designed a content discovery app for healthcare professionals on iOS, Android and web, from research to QA, picking up where an agency left off</li>
-      <li>Rebranded the company (logo, type and colours) and brought in outside help for icons and illustrations</li>
+      <li>Joined as a front-end developer and became the company’s sole designer, in an Agile team with developers, data scientists and marketing</li>
+      <li>Designed the iOS, Android and web apps from research to QA, building on first designs by an external agency</li>
+      <li>Redesigned the home screen after analytics and interviews showed people leaving within seconds; time in the app went up, and it opened room for promoted content</li>
+      <li>Rebrand: simplified the logo, added lockups, reworked the typography and widened the colour palette, and coordinated outsourced icons and illustrations</li>
     </ul>
     <p><a href="{{ '/project/medit' | relative_url }}">Case study: Medit</a></p>
   </section>
@@ -75,8 +80,8 @@ alternate_lang: pt-BR
     <h3 id="job-tws">Web Designer @ <a href="https://thewebsiteshop.ie">The Website Shop</a></h3>
     <p class="cv-when">Dublin, Ireland · 2014–2018</p>
     <ul>
-      <li>One of four people looking after more than 200 client websites on WordPress, Squarespace and Shopify, from the first conversation to launch and after</li>
-      <li>Wrote scripts and small plugins so we didn’t have to do the boring things twice</li>
+      <li>Built, launched and maintained client sites on WordPress, Squarespace and Shopify, in a team of four maintaining 200+ sites</li>
+      <li>Automated repetitive maintenance with scripts and small plugins</li>
     </ul>
   </section>
 
@@ -84,8 +89,7 @@ alternate_lang: pt-BR
     <h3 id="job-hacklab">Designer @ <a href="https://hacklab.com.br">Hacklab</a></h3>
     <p class="cv-when">São Paulo, Brasil (remote from Ireland) · 2014</p>
     <ul>
-      <li>Worked on <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, an open-source platform for finding cultural events nearby, in a team of four</li>
-      <li>My first fully remote job: the company was in Brasil, and I had just moved to Dublin</li>
+      <li>Design work on <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, open-source software for listing and finding cultural events, in a remote team of four</li>
     </ul>
   </section>
 
@@ -93,22 +97,19 @@ alternate_lang: pt-BR
     <h3 id="job-clearfix">Co-founder &amp; Creative Director (side business) @ Clearfix</h3>
     <p class="cv-when">Curitiba, Brasil · 2009–2021</p>
     <ul>
-      <li>Co-ran a small design and development studio on the side, making websites for agencies, photographers, bands and cultural organisations, including a major film festival</li>
+      <li>Designed and built websites for small clients without technical staff, often on Kirby, a flat-file CMS, so they could update their sites themselves</li>
+      <li>Pulled a client’s portfolio straight from the Vimeo API, so new videos showed up on their site with nothing extra to maintain</li>
     </ul>
     <p><a href="{{ '/project/clearfix' | relative_url }}">Case study: Clearfix</a></p>
   </section>
 
-  <p class="cv-earlier"><strong>Earlier:</strong> Web Designer at <a href="https://ethymos.com.br">Ethymos</a> (Curitiba, Brasil, 2007–2009), designing websites for a major Brazilian political party, a collective and a human rights organisation, in a team of designers, developers, photographers and journalists.</p>
+  <p class="cv-earlier"><strong>Earlier:</strong> Web Designer at <a href="https://ethymos.com.br">Ethymos</a> (Curitiba, Brasil, 2007–2009): websites for political and civil society organisations.</p>
 
   <hr>
 
   <h2>Education &amp; Community</h2>
   <p><strong>Graphic Design</strong>, <a href="https://www.pucpr.br">PUC</a> (Pontifícia Universidade Católica), Curitiba, Brasil</p>
-  <h3>WordPress Brasil Community</h3>
-  <ul>
-    <li>Spoke at several WordCamps in Brasil and helped organise the first WordCamp Brasil</li>
-    <li>Helped with the first official <a href="https://br.wordpress.org">Brazilian Portuguese translation of WordPress</a></li>
-  </ul>
+  <p><strong>WordPress Brasil:</strong> WordCamp speaker; co-organiser of the first WordCamp Brasil; contributor to the first official <a href="https://br.wordpress.org">pt-BR translation of WordPress</a>.</p>
 
   <hr>
 

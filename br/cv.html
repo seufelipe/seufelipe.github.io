@@ -10,7 +10,8 @@ alternate_lang: en
 ---
 {%- comment -%}
   O currículo em português, a partir de main_br.tex. Mesma estrutura de /cv.html.
-  Baseado no PDF, reescrito na voz do site e conferido com os fatos confirmados.
+  Baseado no PDF e nos estudos de caso. Técnico, para quem contrata; a página inicial é a pessoal.
+  Não repetir aqui o texto da página inicial, e deixar nomes de amigos e clientes na página inicial.
   Sem telefone e sem a linha de referências: este repositório é público.
 {%- endcomment -%}
 <article class="cv">
@@ -23,12 +24,12 @@ alternate_lang: en
   <hr>
 
   <h2>Resumo</h2>
-  <p>Sou designer e trabalho com a web há quase vinte anos: primeiro com sites, depois com produtos e os design systems por trás deles. Mais recentemente, construí um design system multimarca e multilíngue com dois engenheiros de front-end. Trabalho perto da engenharia e uso o Claude Code e o servidor MCP do Figma para prototipação, acessibilidade e documentação. Rendo mais quando colaboro com outras pessoas. Estou de volta a Curitiba depois de mais de uma década trabalhando na Irlanda.</p>
+  <p>Designer especializado em design systems: tokens, bibliotecas de componentes e temas multimarca e multilíngues no Figma, construídos junto com engenheiros de front-end. Quase vinte anos de web, de sites programados à mão a produtos na ZF, no Clubforce e na Medit. Prototipa em código com o Claude Code e o servidor MCP do Figma. De volta a Curitiba depois de mais de uma década na Irlanda.</p>
 
   <hr>
 
   <h2>Competências</h2>
-  <p>Figma · Figma MCP · Storybook · MUI (Material UI) · Design Tokens · Bibliotecas de Componentes · Temas Multimarca e White-label · Handoff Design-Engenharia · Web Responsivo · iOS (HIG) · Android (Material Design) · Acessibilidade (WCAG) · Claude Code · Prototipação · Pesquisa com Usuários · Testes de Usabilidade · Agile / Scrum</p>
+  <p>Figma · Figma MCP · Storybook · MUI (Material UI) · Design Tokens · Bibliotecas de Componentes · Temas Multimarca e White-label · Handoff Design-Engenharia · HTML e CSS · WordPress · Web Responsivo · iOS (HIG) · Android (Material Design) · Acessibilidade (WCAG) · Claude Code · Prototipação · Pesquisa com Usuários · Testes de Usabilidade · Agile / Scrum</p>
 
   <hr>
 
@@ -38,12 +39,14 @@ alternate_lang: en
     <h3 id="job-zf">Product Designer @ <a href="https://www.zf.com">ZF</a></h3>
     <p class="cv-when">Dublin, Irlanda · 2022–2026</p>
     <ul>
-      <li>Construí e mantive o design system do <a href="https://www.vandy.pro">Vandy</a>, um produto de gestão de frotas para pequenas empresas, junto com dois engenheiros de front-end: baseado em tokens, multimarca e multilíngue, sobre variáveis do Figma para cor, texto e espaçamento</li>
-      <li>Construí cerca de 20 componentes para gestores de frota, equipe de suporte e instaladores de hardware, para que novas marcas e idiomas funcionassem sem redesenho</li>
-      <li>Fiz com o Claude Code uma ferramenta interna que transforma o logotipo de um cliente numa paleta de cores que passa na WCAG, para configurar novas marcas white-label</li>
-      <li>Usei IA para documentar mais rápido os estados, casos extremos e exceções dos componentes, e para fazer ilustrações</li>
-      <li>Transformei histórias de usuário em protótipos e especificações no Claude Code, e depois em telas no Figma com o servidor MCP do Figma</li>
-      <li>A cada duas semanas, revisava o feedback dos usuários com marketing, suporte e produto, e levava o que se repetia para as decisões do design system</li>
+      <li>Design system do <a href="https://www.vandy.pro">Vandy</a>, plataforma de gestão de frotas para PMEs, construído com dois engenheiros de front-end: variáveis do Figma para cor, tipografia e espaçamento, com cada marca como um conjunto próprio de valores</li>
+      <li>Cerca de 20 componentes para gestores de frota, equipe de suporte e instaladores de hardware, documentados no Figma e no Storybook, funcionando em qualquer idioma e com as cores de qualquer marca</li>
+      <li>Defendi o modo escuro desde o primeiro dia, o que depois tornou possíveis as marcas white-label</li>
+      <li>Pesquisa com usuários junto com uma agência externa e um Product Owner; depois, ampliei as personas da agência com dados de uso, incluindo personas de motoristas e gestores de frota de mais países</li>
+      <li>Ferramenta interna, feita com o Claude Code, que gera paletas em conformidade com a WCAG a partir do logotipo do cliente</li>
+      <li>Usei IA para documentar estados e casos extremos dos componentes, e para fazer ilustrações</li>
+      <li>Prototipei histórias de usuário no Claude Code, com arquivos de especificação, e as transformei em telas no Figma pelo servidor MCP do Figma</li>
+      <li>Revisões quinzenais do feedback dos usuários com marketing, suporte e produto, levando os temas recorrentes para o design system</li>
     </ul>
   </section>
 
@@ -51,11 +54,12 @@ alternate_lang: en
     <h3 id="job-clubforce">Primeiro designer @ <a href="https://clubforce.com">Clubforce</a></h3>
     <p class="cv-when">Galway, Irlanda · 2021–2022</p>
     <ul>
-      <li>Levei o design system da auditoria à entrega, com dois prestadores de serviço e alguns squads de engenharia</li>
-      <li>Construí e documentei a biblioteca de componentes no Figma, baseada no Material UI</li>
-      <li>Introduzi design tokens, para que design e engenharia usassem os mesmos nomes para as mesmas coisas</li>
-      <li>Co-desenhei a primeira versão do app, da pesquisa ao handoff</li>
-      <li>Conduzi workshops, revisei nossas ferramentas de design e organizei o jeito como a gente trabalhava</li>
+      <li>Auditei uma interface feita de Angular Material, Bootstrap e componentes próprios, e entreguei uma biblioteca no Figma baseada no Material UI, seguindo o Atomic Design, com documentação para cada componente</li>
+      <li>Trabalhei com dois prestadores de serviço e vários squads de engenharia</li>
+      <li>Design tokens para os sites dos clubes: cada clube escolhia cores primária e secundária, que atualizavam variáveis CSS</li>
+      <li>Conduzi testes de usabilidade na configuração da loteria dos clubes (licenças, Stripe, sorteios recorrentes) com a equipe de atendimento, e usei os resultados para priorizar histórias</li>
+      <li>Desenhei, em parceria, a primeira versão do app mobile complementar, da pesquisa ao handoff para a engenharia</li>
+      <li>Com o Head of Product, conduzi palestras e workshops abertos a toda a empresa, e criei um blog de design e canais de design no Slack e no Confluence</li>
     </ul>
   </section>
 
@@ -63,9 +67,10 @@ alternate_lang: en
     <h3 id="job-medit">Product Designer @ Medit</h3>
     <p class="cv-when">Dublin, Irlanda · 2018–2020</p>
     <ul>
-      <li>Time de design de uma pessoa só numa pequena startup de saúde, cuidando do produto até a empresa encerrar as atividades</li>
-      <li>Desenhei um app de descoberta de conteúdo para profissionais de saúde, em iOS, Android e web, da pesquisa ao QA, continuando de onde uma agência tinha parado</li>
-      <li>Fiz o rebrand da empresa (logotipo, tipografia e cores) e trouxe ajuda de fora para ícones e ilustrações</li>
+      <li>Entrei como desenvolvedor front-end e me tornei o único designer da empresa, num time ágil com desenvolvedores, cientistas de dados e marketing</li>
+      <li>Design dos apps de iOS, Android e web, da pesquisa ao QA, a partir dos primeiros designs de uma agência externa</li>
+      <li>Redesenhei a tela inicial depois que dados de uso e entrevistas mostraram que as pessoas saíam em segundos; o tempo no app aumentou, e isso abriu espaço para conteúdo patrocinado</li>
+      <li>Rebrand: simplifiquei o logotipo, criei variações de assinatura, revi a tipografia e ampliei a paleta de cores, e coordenei ícones e ilustrações terceirizados</li>
     </ul>
   </section>
 
@@ -73,8 +78,8 @@ alternate_lang: en
     <h3 id="job-tws">Web Designer @ <a href="https://thewebsiteshop.ie">The Website Shop</a></h3>
     <p class="cv-when">Dublin, Irlanda · 2014–2018</p>
     <ul>
-      <li>Uma das quatro pessoas cuidando de mais de 200 sites de clientes em WordPress, Squarespace e Shopify, da primeira conversa ao lançamento e depois dele</li>
-      <li>Escrevi scripts e pequenos plugins para a gente não ter que fazer as coisas chatas duas vezes</li>
+      <li>Construí, lancei e mantive sites de clientes em WordPress, Squarespace e Shopify, numa equipe de quatro pessoas que mantinha mais de 200 sites</li>
+      <li>Automatizei manutenções repetitivas com scripts e pequenos plugins</li>
     </ul>
   </section>
 
@@ -82,8 +87,7 @@ alternate_lang: en
     <h3 id="job-hacklab">Designer @ <a href="https://hacklab.com.br">Hacklab</a></h3>
     <p class="cv-when">São Paulo, SP (remoto, da Irlanda) · 2014</p>
     <ul>
-      <li>Trabalhei no <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, uma plataforma de código aberto para encontrar eventos culturais por perto, num time de quatro pessoas</li>
-      <li>Meu primeiro trabalho totalmente remoto: a empresa era do Brasil, e eu tinha acabado de me mudar para Dublin</li>
+      <li>Design do <a href="https://github.com/mapasculturais/mapasculturais">Mapas Culturais</a>, software de código aberto para cadastrar e encontrar eventos culturais, num time remoto de quatro pessoas</li>
     </ul>
   </section>
 
@@ -91,21 +95,18 @@ alternate_lang: en
     <h3 id="job-clearfix">Cofundador e Diretor de Criação (negócio paralelo) @ Clearfix</h3>
     <p class="cv-when">Curitiba, PR · 2009–2021</p>
     <ul>
-      <li>Toquei em paralelo, com um sócio, um pequeno estúdio de design e desenvolvimento, fazendo sites para agências, fotógrafos, bandas e organizações culturais, incluindo um grande festival de cinema</li>
+      <li>Design e desenvolvimento de sites para clientes pequenos, sem equipe técnica, muitas vezes com o Kirby, um CMS baseado em arquivos, para que eles mesmos pudessem atualizar seus sites</li>
+      <li>Portfólio de um cliente puxado direto da API do Vimeo: vídeos novos apareciam no site sem nenhuma manutenção extra</li>
     </ul>
   </section>
 
-  <p class="cv-earlier"><strong>Anterior:</strong> Web Designer na <a href="https://ethymos.com.br">Ethymos</a> (Curitiba, PR, 2007–2009), criando sites para um grande partido político brasileiro, um coletivo e uma organização de direitos humanos, num time de designers, desenvolvedores, fotógrafos e jornalistas.</p>
+  <p class="cv-earlier"><strong>Anterior:</strong> Web Designer na <a href="https://ethymos.com.br">Ethymos</a> (Curitiba, PR, 2007–2009): sites para organizações políticas e da sociedade civil.</p>
 
   <hr>
 
   <h2>Formação e Comunidade</h2>
   <p><strong>Design Gráfico</strong>, <a href="https://www.pucpr.br">PUC</a> (Pontifícia Universidade Católica), Curitiba, PR</p>
-  <h3>Comunidade WordPress Brasil</h3>
-  <ul>
-    <li>Dei palestras em vários WordCamps no Brasil e ajudei a organizar o primeiro WordCamp Brasil</li>
-    <li>Colaborei com a primeira <a href="https://br.wordpress.org">tradução oficial do WordPress para o português do Brasil</a></li>
-  </ul>
+  <p><strong>WordPress Brasil:</strong> palestrante em WordCamps; co-organizador do primeiro WordCamp Brasil; colaborador da primeira <a href="https://br.wordpress.org">tradução oficial do WordPress para o português do Brasil</a>.</p>
 
   <hr>
 
