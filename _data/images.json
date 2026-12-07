@@ -1,7 +1,16 @@
 {
-    "profile": {
-        "width": 720,
-        "height": 920,
+    "profile3": {
+        "width": 3264,
+        "height": 2448,
+        "widths": [
+            400,
+            800,
+            1600
+        ]
+    },
+    "profile2": {
+        "width": 768,
+        "height": 1024,
         "widths": [
             400,
             800

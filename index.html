@@ -18,7 +18,10 @@ eras:
   <header class="intro-header">
     <h1 id="name">Felipe Coelho Kussik</h1>
     <p class="role">{{ site.data.i18n.en.role }}</p>
-    {% include image.html src="/images/profile.jpg" eager=true sizes="12rem" alt="Felipe on a beach, shading his eyes from the sun and smiling, wearing a white T-shirt that says Good Enough." %}
+    <div class="photos">
+      {% include image.html src="/images/profile3.jpg" eager=true grow=true sizes="(min-width: 40rem) 23rem, 64vw" alt="Felipe sitting on a bench beside a bronze statue of the poet Patrick Kavanagh, both with their legs crossed." %}
+      {% include image.html src="/images/profile2.jpeg" eager=true grow=true sizes="(min-width: 40rem) 13rem, 36vw" alt="Felipe at night on a street hung with Christmas lights, carrying a baby in a red knitted hat on his shoulders." %}
+    </div>
   </header>
 
   <p>Hi. It’s Felipe. For almost twenty years I’ve been using design to solve problems: first helping people and companies get online, then designing products and the design systems behind them.</p>

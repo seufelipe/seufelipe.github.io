@@ -1,5 +1,6 @@
 {%- comment -%}
-  Responsive image. Params: src (e.g. /images/projects/vandy01.png), alt, sizes (optional), eager (optional, for above-the-fold).
+  Responsive image. Params: src (e.g. /images/projects/vandy01.png), alt, sizes (optional), eager (optional, for above-the-fold),
+  grow (optional: sets flex-grow to the image's width/height, so images in a flex row share one height).
   Uses the WebP copies and sizes from scripts/optimise-images.sh (_data/images.json).
 {%- endcomment -%}
 {%- assign img_file = include.src | split: "/" | last -%}
@@ -7,12 +8,14 @@
 {%- assign img_name = img_file | split: "." | first -%}
 {%- assign img = site.data.images[img_name] -%}
 {%- assign img_sizes = include.sizes | default: "(min-width: 40rem) 38rem, 100vw" -%}
+{%- assign img_style = "" -%}
+{%- if include.grow and img -%}{%- assign img_ratio = img.width | times: 1.0 | divided_by: img.height | round: 4 -%}{%- capture img_style %} style="flex-grow: {{ img_ratio }}"{% endcapture -%}{%- endif -%}
 {%- if img and img.widths.size > 0 -%}
 <img src="{{ '/images/opt/' | relative_url }}{{ img_name }}-{{ img.widths.first }}.webp"
   srcset="{% for w in img.widths %}{{ '/images/opt/' | relative_url }}{{ img_name }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
   sizes="{{ img_sizes }}" width="{{ img.width }}" height="{{ img.height }}"
-  alt="{{ include.alt | default: '' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">
+  alt="{{ include.alt | default: '' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async"{{ img_style }}>
 {%- else -%}
 <img src="{{ include.src | relative_url }}"{% if img %} width="{{ img.width }}" height="{{ img.height }}"{% endif %}
-  alt="{{ include.alt | default: '' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">
+  alt="{{ include.alt | default: '' | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async"{{ img_style }}>
 {%- endif -%}

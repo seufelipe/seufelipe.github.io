@@ -8,7 +8,7 @@ mkdir -p "$out"
 tmp=$(mktemp -d)
 json="{"
 sep=""
-for f in images/profile.jpg images/projects/*.png images/projects/*.jpg images/projects/*.gif; do
+for f in images/profile3.jpg images/profile2.jpeg images/projects/*.png images/projects/*.jpg images/projects/*.gif; do
   [ -e "$f" ] || continue
   name=$(basename "${f%.*}")
   w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')

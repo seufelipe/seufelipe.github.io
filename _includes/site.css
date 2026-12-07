@@ -147,7 +147,9 @@ figcaption { margin-top: var(--space-2); font-style: italic; }
 
 /* Home */
 .intro-header { text-align: center; margin-bottom: var(--space-8); }
-.intro-header img { width: 12rem; margin: var(--space-6) auto 0; }
+.photos { display: flex; gap: var(--space-2); margin-top: var(--space-6); }
+/* Each photo keeps its own ratio; flex-grow is its width/height (set by image.html), so they share one height and fill the column. */
+.photos img { flex-basis: 0; min-width: 0; }
 
 /* Entry lists: work and other work */
 .entries { list-style: none; padding: 0; }
